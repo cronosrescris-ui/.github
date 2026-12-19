@@ -1,0 +1,19 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify presentation and Devpost link
+        run: |
+          test -s README.md
+          grep -q "devpost.com/cristianpopescu1" README.md
+          test -s FUNDING.yml
+      - name: Verify FUNDING.yml is valid YAML
+        run: ruby -ryaml -e "YAML.load_file('FUNDING.yml'); puts 'FUNDING.yml OK'"
